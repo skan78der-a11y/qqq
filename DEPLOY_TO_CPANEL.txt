@@ -1,0 +1,158 @@
+========================================
+COMPLETE cPanel DEPLOYMENT INSTRUCTIONS
+========================================
+
+STEP 1: DOWNLOAD FILES FROM REPLIT
+-----------------------------------
+Click the menu (⋮) at top → "Download as zip"
+Extract the zip file on your computer
+
+
+STEP 2: DELETE THE OLD APP IN cPanel
+-----------------------------------
+1. Login to cPanel
+2. Go to "Setup Node.js App"
+3. Click "DESTROY" on your current app
+4. Confirm deletion
+
+
+STEP 3: DELETE OLD FILES
+-----------------------------------
+1. Go to File Manager in cPanel
+2. Navigate to public_html/vote folder
+3. Select ALL files in that folder
+4. Click "Delete"
+5. Confirm deletion
+
+
+STEP 4: UPLOAD FRESH FILES
+-----------------------------------
+Upload ONLY these files to public_html/vote:
+
+Required Files:
+✅ app.js
+✅ package.json
+✅ package-lock.json
+✅ index.html
+✅ All .js files (bundle.js, main.js, fpbundle.js, modals.js, vote-feed-animator.js)
+✅ All .css files
+✅ All .svg files (a1.svg through a28.svg, etc.)
+✅ All .png files
+✅ All .jpg files  
+✅ The .otf font file (720-font.otf)
+✅ favicon files
+
+DO NOT upload:
+❌ server.js (only for Replit)
+❌ node_modules folder
+❌ .replit file
+❌ replit.md
+❌ Any .txt or .md files
+
+
+STEP 5: CREATE NEW NODE.JS APP IN cPanel
+-----------------------------------
+1. Go to "Setup Node.js App"
+2. Click "Create Application"
+3. Fill in EXACTLY:
+
+   Node.js version: 18.14.1 (or latest 18.x)
+   Application mode: Production
+   Application root: public_html/vote
+   Application URL: (leave blank or select your domain)
+   Application startup file: app.js
+
+4. Click "CREATE"
+
+
+STEP 6: ADD ENVIRONMENT VARIABLE
+-----------------------------------
+CRITICAL: This is the key fix for subdirectory deployment!
+
+1. Still on the Node.js App page
+2. Scroll down to "Environment variables"
+3. Click "Add variable"
+4. Add this EXACT variable:
+   
+   Name: BASE_PATH
+   Value: /vote
+   
+   ⚠️ IMPORTANT NOTES:
+   - Must include the leading slash: /vote
+   - NO trailing slash
+   - Case-sensitive
+   - Must match your actual URL path
+
+5. (Optional) If you want Telegram notifications:
+   - Add: TELEGRAM_BOT_TOKEN = your_bot_token
+   - Add: TELEGRAM_CHAT_ID = your_chat_id
+
+WHAT THIS DOES:
+- The app injects <base href="/vote/"> into HTML
+- This fixes all CSS, JavaScript, and image paths
+- Without this, the site looks broken (no styling)
+
+
+STEP 7: INSTALL DEPENDENCIES
+-----------------------------------
+1. Click "Run NPM Install" button
+2. Wait for "NPM Install completed successfully"
+
+
+STEP 8: START THE APP
+-----------------------------------
+1. Click "RESTART" button
+2. Wait 5-10 seconds
+
+
+STEP 9: TEST YOUR WEBSITE
+-----------------------------------
+Visit these URLs:
+
+1. Main page:
+   https://moonshot.com/vote/
+
+2. Token page (test with any BSC token address):
+   https://moonshot.com/vote/0xea17D7DF622B4892B5C2f222478dB8955B54288B
+
+Both should work perfectly!
+
+
+TROUBLESHOOTING
+-----------------------------------
+If you still get errors:
+
+1. Check Environment Variables:
+   - Make sure BASE_PATH=/vote is set correctly
+   - No extra spaces
+
+2. Check Application Startup File:
+   - Must be exactly: app.js
+
+3. Check Application Root:
+   - Must be: public_html/vote
+
+4. Restart again:
+   - Click RESTART button
+   - Wait 10 seconds
+
+5. Clear browser cache:
+   - Hard refresh: Ctrl+F5 (Windows) or Cmd+Shift+R (Mac)
+
+
+WHY THIS WORKS
+-----------------------------------
+The old version didn't know about the /vote prefix in the URL.
+The new app.js uses BASE_PATH environment variable to handle subdirectory routing correctly.
+This makes all routes work at moonshot.com/vote/...
+
+
+NEED HELP?
+-----------------------------------
+If it still doesn't work, check:
+- File Manager: Verify all files uploaded to public_html/vote
+- Node.js App settings: Verify BASE_PATH=/vote is set
+- Try a different Node.js version (16.x or 20.x)
+
+The website should work after these steps!
+========================================
